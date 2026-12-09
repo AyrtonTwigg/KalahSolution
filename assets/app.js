@@ -3,6 +3,7 @@
   'use strict';
   const G=KalahCore,$=id=>document.getElementById(id);
   const storageKey='kalah-explorer-v1';
+  const paletteControl=$('board-palette'),boardArea=paletteControl.closest('main');
   let history=[{state:G.initial(),note:'Choose a pocket on the active side.'}],cursor=0,flipped=false;
   let scores=null,loading=true,error=null,requestId=0,worker=null;
   let animateSowing=true,animation=null,animationTimer=null;
@@ -12,14 +13,22 @@
     const saved=JSON.parse(localStorage.getItem(storageKey));
     if (saved?.version===1&&typeof saved.animateSowing==='boolean') animateSowing=saved.animateSowing;
     if (saved?.version===1&&saved.metric==='distance') metric='distance';
+    if (saved?.version===1&&[...paletteControl.options].some(option=>option.value===saved.boardPalette)) {
+      paletteControl.value=saved.boardPalette;
+    }
     if (saved&&saved.version===1&&Array.isArray(saved.history)&&saved.history.length&&saved.history.length<=1000&&
         Number.isInteger(saved.cursor)&&saved.cursor>=0&&saved.cursor<saved.history.length) {
       saved.history.forEach(h=>{G.validate(h.state);if(typeof h.note!=='string')throw Error();});
       history=saved.history;cursor=saved.cursor;flipped=saved.flipped===true;
     }
   } catch (_) { /* Storage is optional; a fresh board always works. */ }
+  boardArea.dataset.boardPalette=paletteControl.value;
   function save() {
-    try {localStorage.setItem(storageKey,JSON.stringify({version:1,history,cursor,flipped,animateSowing,metric}));} catch (_) {}
+    try {
+      localStorage.setItem(storageKey,JSON.stringify({
+        version:1,history,cursor,flipped,animateSowing,metric,boardPalette:paletteControl.value
+      }));
+    } catch (_) {}
   }
   function setupWorker() {
     if (location.protocol==='file:') {
@@ -145,8 +154,9 @@
         const value=active?moveDisplay(move):null;
         button.setAttribute('aria-label',`Player ${player+1}, pocket ${move+1}, ${n} stones${value?`, ${value.title}${value.best?', optimal move':''}`:''}`);
         button.addEventListener('click',()=>play(move));
-        const label=scoreLabel(value,active,!n);
-        cell.append(...(isTop?[label,button,num]:[num,button,label]));grid.append(cell);
+        const score=document.createElement('div');score.className='score-slot';
+        score.append(scoreLabel(value,active,!n));
+        cell.append(...(isTop?[score,button,num]:[num,button,score]));grid.append(cell);
       }
     }
     $('board').setAttribute('aria-busy',String(Boolean(animation)));
@@ -158,6 +168,13 @@
     }
     $('previous').disabled=cursor===0;$('next').disabled=cursor===history.length-1;
     $('history-position').textContent=cursor===0?'Starting position':`Move ${cursor} of ${history.length-1}`;
+    const moves=G.moveText(history,cursor),list=$('move-list');
+    if (list.value!==(moves??'')) {
+      list.value=moves??'';
+      $('copy-moves-status').textContent='';
+    }
+    list.placeholder=moves===null?'Move history unavailable':'No moves yet';
+    $('copy-moves').disabled=!moves;
     $('metric-legend').textContent=metric==='distance'?'Best proven distance':'Highest final score';
     const warning=error||scores?.warning;
     $('data-status').textContent=animation?'Sowing stones…':warning|| (loading?'Reading saved solutions…':'Saved solutions · Loaded only as needed');
@@ -167,7 +184,7 @@
     if (animation||$('edit-dialog').open||$('rules-dialog').open||!G.legalMoves(current()).includes(move)) return;
     const edge=G.play(current(),move,{trace:animateSowing});
     const note=`Player ${edge.player+1} played pocket ${move+1}${edge.capture?` · Captured ${edge.capture} stones`:''}${edge.bonus?' · Extra turn':''}.`;
-    history=history.slice(0,cursor+1);history.push({state:edge.state,note});cursor++;
+    history=history.slice(0,cursor+1);history.push({state:edge.state,note,pit:move+1});cursor++;
     save();
     if (animateSowing) startSowing(edge);else analyze();
   }
@@ -199,7 +216,24 @@
   $('new-game').onclick=()=>newLine(G.initial(),'Choose a pocket on the active side.');
   $('flip').onclick=()=>{flipped=!flipped;save();render();};
   $('previous').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+  $('copy-moves').onclick=async()=>{
+    const list=$('move-list'),moves=list.value,status=$('copy-moves-status');
+    if (!moves) return;
+    try {
+      await navigator.clipboard.writeText(moves);
+      if (list.value===moves) status.textContent='Moves copied.';
+    } catch (_) {
+      if (list.value!==moves) return;
+      list.focus();
+      list.select();
+      status.textContent='Moves selected. Use your device’s Copy command.';
+    }
+  };
   $('animate-sowing').checked=animateSowing;
+  paletteControl.onchange=()=>{
+    boardArea.dataset.boardPalette=paletteControl.value;
+    save();
+  };
   $('evaluation-metric').value=metric;
   $('evaluation-metric').onchange=()=>{
     metric=$('evaluation-metric').value;

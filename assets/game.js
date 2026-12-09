@@ -78,7 +78,17 @@
     if (exactTotal===null || !known.length) return [];
     return known.filter(v=>v.total===exactTotal).map(v=>v.move);
   }
-  const api={total,initial,finished,legalMoves,validate,sweep,play,playerPits,edited,moveTotal,optimalMoves};
+  function moveText(history,cursor) {
+    const moves=[];
+    for (const entry of history.slice(1,cursor+1)) {
+      // Existing saved lines recorded the pocket number in the move note.
+      const pit=entry.pit ?? Number(/^Player [12] played pocket ([1-6])(?: ·|\.|$)/.exec(entry.note)?.[1]);
+      if (!Number.isInteger(pit) || pit<1 || pit>6) return null;
+      moves.push(pit);
+    }
+    return moves.join(', ');
+  }
+  const api={total,initial,finished,legalMoves,validate,sweep,play,playerPits,edited,moveTotal,optimalMoves,moveText};
   root.KalahCore=api;
   if (typeof module!=='undefined' && module.exports) module.exports=api;
 })(globalThis);

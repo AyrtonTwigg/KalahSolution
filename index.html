@@ -35,9 +35,36 @@
         <div class="store store-right" id="right-store"></div>
       </div>
       <div class="side-heading bottom-heading" id="bottom-heading"></div>
-      <div class="board-caption"><span id="move-note" aria-live="polite">Choose a pocket on the active side.</span><span class="board-key"><span class="legend"><span class="star">★</span> <span id="metric-legend">Highest final score</span></span><label class="metric-setting">Show <select id="evaluation-metric"><option value="stones">Final stones first</option><option value="distance">Distance first</option></select></label><label class="animation-setting"><input id="animate-sowing" type="checkbox" checked> Animate sowing</label></span></div>
+      <div class="board-caption">
+        <span id="move-note" aria-live="polite">Choose a pocket on the active side.</span>
+        <div class="board-key">
+          <span class="legend"><span class="star">★</span> <span id="metric-legend">Highest final score</span></span>
+          <div class="board-settings">
+            <label class="board-setting">
+              <span class="palette-swatch" aria-hidden="true"></span>
+              Board colors
+              <select id="board-palette">
+                <option value="classic">Classic</option>
+                <option value="coast">Coast</option>
+                <option value="orchard">Orchard</option>
+                <option value="slate">Slate</option>
+              </select>
+            </label>
+            <label class="board-setting">Show <select id="evaluation-metric"><option value="stones">Final stones first</option><option value="distance">Distance first</option></select></label>
+            <label class="animation-setting"><input id="animate-sowing" type="checkbox" checked> Animate sowing</label>
+          </div>
+        </div>
+      </div>
     </section>
     <div class="history-bar"><button id="previous" aria-label="Previous position" title="Previous position (left arrow)">←</button><span id="history-position">Starting position</span><button id="next" aria-label="Next position" title="Next position (right arrow)">→</button></div>
+    <div class="move-line">
+      <div class="move-line-header">
+        <label for="move-list">Moves to this position</label>
+        <button type="button" id="copy-moves" disabled>Copy moves</button>
+      </div>
+      <textarea id="move-list" rows="2" readonly placeholder="No moves yet"></textarea>
+      <p id="copy-moves-status" role="status"></p>
+    </div>
     <aside class="explanation"><span class="small-dot" aria-hidden="true"></span><p>Move values show the mover’s result with perfect play from both sides.<br> A question mark means neither database has a result for that move.</p></aside>
     <div class="data-status" role="status"><span id="data-status">Loading saved solutions…</span><button id="retry" hidden>Try again</button></div>
     <noscript>This board needs JavaScript to play moves and read the saved solutions.</noscript>

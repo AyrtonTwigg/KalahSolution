@@ -86,402 +86,402 @@
     "seeds": "every nonterminal saved-game board at stones 18-43",
     "additive": true
   },
-  "collection_revision": 30520,
+  "collection_revision": 32596,
   "discovery_complete": true,
   "layers": [
     {
       "stone": 43,
-      "file": "generation-3bd98c6aca3d/43-part-001.mini",
-      "bytes": 15784,
-      "positions": 1186,
+      "file": "generation-75ad6cb7424a/43-part-001.mini",
+      "bytes": 16096,
+      "positions": 1202,
       "rank_min": 4034592768,
       "rank_max": 93507682303,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "89e7cc723194bf03a76f68174dbcb6715fcc05c04e834e56266b8ceabfac8abb"
+      "sha256": "5d585e460f701408fc4c12850bf2802c01ad1d628b35c0f3c8c7a535d2101d00"
     },
     {
       "stone": 42,
-      "file": "generation-3bd98c6aca3d/42-part-001.mini",
-      "bytes": 125066,
-      "positions": 10324,
+      "file": "generation-75ad6cb7424a/42-part-001.mini",
+      "bytes": 127595,
+      "positions": 10551,
       "rank_min": 2153381888,
       "rank_max": 76178653183,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "0e1b5aeab3cf4adbf9203d913e8bb89998db2c08348777b02dff94185a59ad08"
+      "sha256": "b046bc0c18d7e2d303fdf2609957fff4c3d15ff6e36c79c35b4c41dbae6d08e7"
     },
     {
       "stone": 41,
-      "file": "generation-3bd98c6aca3d/41-part-001.mini",
-      "bytes": 501225,
-      "positions": 47982,
+      "file": "generation-75ad6cb7424a/41-part-001.mini",
+      "bytes": 511188,
+      "positions": 49191,
       "rank_min": 898105344,
       "rank_max": 60397060095,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "da762e2bb7b256575183fe71915aaa27617cb6d3658f5b68533518f0888d7212"
+      "sha256": "b0675545ae05300c79b2bbe5e50b76106f8db4538075023de71a8dac3bd9851b"
     },
     {
       "stone": 40,
-      "file": "generation-3bd98c6aca3d/40-part-001.mini",
-      "bytes": 1239523,
-      "positions": 133216,
+      "file": "generation-75ad6cb7424a/40-part-001.mini",
+      "bytes": 1265521,
+      "positions": 137306,
       "rank_min": 567738368,
       "rank_max": 47620685823,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "b65ebe9175ee769d7ca4328074b410079fb2a7b89b3718472d56b03cd4a9cf58"
+      "sha256": "85367db3b50a8d8f3b7492da5de982b1b2d99ee8d53a104b0607cfdd3172297f"
     },
     {
       "stone": 39,
-      "file": "generation-3bd98c6aca3d/39-part-001.mini",
-      "bytes": 2055408,
-      "positions": 236593,
+      "file": "generation-75ad6cb7424a/39-part-001.mini",
+      "bytes": 2111298,
+      "positions": 246223,
       "rank_min": 194838528,
       "rank_max": 37349097471,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "e9b4e4fec39a9b8265a4062ca41f5ccab69fe4165c888398c52ddfac5bb91919"
+      "sha256": "29aa170a9c2415f91a6990e2f66fa9709881ad8a4660535e91a7e90014b13de4"
     },
     {
       "stone": 38,
-      "file": "generation-3bd98c6aca3d/38-part-001.mini",
-      "bytes": 2663820,
-      "positions": 321605,
+      "file": "generation-75ad6cb7424a/38-part-001.mini",
+      "bytes": 2752953,
+      "positions": 337764,
       "rank_min": 129564672,
       "rank_max": 29131800575,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "b885db8aba3a5450209ef847c9b2dfd7b75f705302e25dad12ded4d348da09e4"
+      "sha256": "554acfcd6928711cb85578f78cecb72f6cc36f9cffc04910c9daa24ea7c68928"
     },
     {
       "stone": 37,
-      "file": "generation-3bd98c6aca3d/37-part-001.mini",
-      "bytes": 3088124,
-      "positions": 387432,
+      "file": "generation-75ad6cb7424a/37-part-001.mini",
+      "bytes": 3198323,
+      "positions": 407477,
       "rank_min": 34865152,
       "rank_max": 22591569919,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "180cb49abb57d5681c6648bd4dfe6f2d5f75d2c2b36c99e3c601f3a94855e02e"
+      "sha256": "0ca94ecf0b2a1d2dfd9e6bff00c5ebafb9221b4ab4d20f648993023f53feae3e"
     },
     {
       "stone": 36,
-      "file": "generation-3bd98c6aca3d/36-part-001.mini",
-      "bytes": 3412484,
-      "positions": 450304,
+      "file": "generation-75ad6cb7424a/36-part-001.mini",
+      "bytes": 3528983,
+      "positions": 473401,
       "rank_min": 15335424,
       "rank_max": 17415274495,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "17234fb039451b33078bedede2d1fa4b602fefd2ed3b41413893feccb7d8e6d0"
+      "sha256": "eaa9b752a990e733a2054381f16adab79377f3619871dadd16b218ff5598d6c9"
     },
     {
       "stone": 35,
-      "file": "generation-3bd98c6aca3d/35-part-001.mini",
-      "bytes": 3577618,
-      "positions": 498685,
+      "file": "generation-75ad6cb7424a/35-part-001.mini",
+      "bytes": 3686873,
+      "positions": 522151,
       "rank_min": 9043968,
       "rank_max": 13339721727,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "75e95291caa111df4c9780c4b257c57ea0df115c2576430b510c418fa939c21d"
+      "sha256": "55b121b44ffc02ec7f4a55aa716ce17a2af982eab5779c74ed58fce719b7bf5d"
     },
     {
       "stone": 34,
-      "file": "generation-3bd98c6aca3d/34-part-001.mini",
-      "bytes": 3517358,
-      "positions": 522182,
+      "file": "generation-75ad6cb7424a/34-part-001.mini",
+      "bytes": 3618329,
+      "positions": 545791,
       "rank_min": 4653056,
       "rank_max": 10149625855,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "22c32f2dde6e981341c13f55f228d49b760934ce6cebb8274f8b6533bac34736"
+      "sha256": "2d1b03ecd984fbe475657d80f257ee2ba0154a8ff3951e3ad9c80f6ab2088e5a"
     },
     {
       "stone": 33,
-      "file": "generation-3bd98c6aca3d/33-part-001.mini",
-      "bytes": 3380914,
-      "positions": 541245,
+      "file": "generation-75ad6cb7424a/33-part-001.mini",
+      "bytes": 3480700,
+      "positions": 566035,
       "rank_min": 3145728,
       "rank_max": 7668105215,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "b832b5ded0f8486c471a3bf5fe9098769a9a39712e9139a121d7ecc017a47c86"
+      "sha256": "c2c7a504eb8e0fd332447d92e3c7c5abb4a4b823b1100767535469a97e9ced61"
     },
     {
       "stone": 32,
-      "file": "generation-3bd98c6aca3d/32-part-001.mini",
-      "bytes": 3237957,
-      "positions": 568977,
+      "file": "generation-75ad6cb7424a/32-part-001.mini",
+      "bytes": 3335679,
+      "positions": 595175,
       "rank_min": 786432,
       "rank_max": 5751373823,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "229a65be9f6a55557795a4bb4defa4a62a4b4186e8586fc90509a0207647e47d"
+      "sha256": "dd09d7a0f6ba5f071439b72883b58fdb4fcdc4fd33cd1bce611773b22c31a76f"
     },
     {
       "stone": 31,
-      "file": "generation-3bd98c6aca3d/31-part-001.mini",
-      "bytes": 3044388,
-      "positions": 587550,
+      "file": "generation-75ad6cb7424a/31-part-001.mini",
+      "bytes": 3137904,
+      "positions": 614634,
       "rank_min": 720896,
       "rank_max": 4279959551,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "998ede48852c5e7dff7d59d9c7decaf8967a99149e03489ba2bae611ecfbcaab"
+      "sha256": "37892251bc556ee021c49378e84ba9bba309bc07004ea443c1aad1be511ce73d"
     },
     {
       "stone": 30,
-      "file": "generation-3bd98c6aca3d/30-part-001.mini",
-      "bytes": 2811876,
-      "positions": 592630,
+      "file": "generation-75ad6cb7424a/30-part-001.mini",
+      "bytes": 2901228,
+      "positions": 620646,
       "rank_min": 131072,
       "rank_max": 3159097343,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "f6354d0a085ee350011da495ba5a5edbfd6759fba3eef37337ebcab4984fc31e"
+      "sha256": "fc660e662a3aa949104362e2f007ccd7000c7bb8146a75798250b492834555b0"
     },
     {
       "stone": 29,
-      "file": "generation-3bd98c6aca3d/29-part-001.mini",
-      "bytes": 2564508,
-      "positions": 588127,
+      "file": "generation-75ad6cb7424a/29-part-001.mini",
+      "bytes": 2647644,
+      "positions": 615023,
       "rank_min": 65536,
       "rank_max": 2311520255,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "5101102f25d6389414d09c77e581f2fcc19a77f3100bb0d0ef3de7d07a6d6277"
+      "sha256": "f9cc67553e22f9e2f40563f10183a068418461ceb22ca2d5a8e52165b33fe6d9"
     },
     {
       "stone": 28,
-      "file": "generation-3bd98c6aca3d/28-part-001.mini",
-      "bytes": 2325230,
-      "positions": 575137,
+      "file": "generation-75ad6cb7424a/28-part-001.mini",
+      "bytes": 2403956,
+      "positions": 601139,
       "rank_min": 0,
       "rank_max": 1675821055,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "e422939906473e8ea867ef8ca8c024d7cc5a3bae76567313e40bf4c82d46926d"
+      "sha256": "c08ed993a6e621f27dae2026488e4f51422be0422b7bbf8d9109a6cc52ade853"
     },
     {
       "stone": 27,
-      "file": "generation-3bd98c6aca3d/27-part-001.mini",
-      "bytes": 2115296,
-      "positions": 559343,
+      "file": "generation-75ad6cb7424a/27-part-001.mini",
+      "bytes": 2190116,
+      "positions": 584195,
       "rank_min": 0,
       "rank_max": 1203175423,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "b5e4b48fa3c253994180d58c68299a58dc5d109c44e104b7c7c73e5b4fba6a82"
+      "sha256": "eca697668abcf06dbaa4e9d123478b0e857282552c6db691082df7176e87e3be"
     },
     {
       "stone": 26,
-      "file": "generation-3bd98c6aca3d/26-part-001.mini",
-      "bytes": 1970275,
-      "positions": 552419,
+      "file": "generation-75ad6cb7424a/26-part-001.mini",
+      "bytes": 2050120,
+      "positions": 579026,
       "rank_min": 0,
       "rank_max": 854851583,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "90c679fcbca71e3abffc17f22233fc77e9cd63afd76dfe885369387b8cd861fc"
+      "sha256": "c0e0bf206cabd6b10e72c07af5cf555a0407dfc34466937d23fab9708c576d06"
     },
     {
       "stone": 25,
-      "file": "generation-3bd98c6aca3d/25-part-001.mini",
-      "bytes": 1860784,
-      "positions": 546754,
+      "file": "generation-75ad6cb7424a/25-part-001.mini",
+      "bytes": 1954120,
+      "positions": 577866,
       "rank_min": 0,
       "rank_max": 600702975,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "d98bda51c1c0c24d02ad73b6819a89d221a2c5746438761f1d60491148e3f35e"
+      "sha256": "569447115e8bd8debdcbaddf0f4dc03b1716a8d5484475548954ff6722db5362"
     },
     {
       "stone": 24,
-      "file": "generation-3bd98c6aca3d/24-part-001.mini",
-      "bytes": 1759975,
-      "positions": 535511,
+      "file": "generation-75ad6cb7424a/24-part-001.mini",
+      "bytes": 1872313,
+      "positions": 572957,
       "rank_min": 0,
       "rank_max": 417136639,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "0cf39c6648de068ac46cf70810b323db7a7211eef554c5dc62aeef4644f7e75f"
+      "sha256": "1a0a2402163546efd9127d70071de40ea07de814a801ccf40c8a87c1b4885b81"
     },
     {
       "stone": 23,
-      "file": "generation-3bd98c6aca3d/23-part-001.mini",
-      "bytes": 1694629,
-      "positions": 529737,
+      "file": "generation-75ad6cb7424a/23-part-001.mini",
+      "bytes": 1823845,
+      "positions": 572809,
       "rank_min": 0,
       "rank_max": 285999103,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "b233abe3997ce7bf2caa92dd0d27e39bb154406f0d4473d15fef893435f69666"
+      "sha256": "7a981921072782d447d42ce38480a6eaf8c6571731a6ac679fdba63b9ffa2f28"
     },
     {
       "stone": 22,
-      "file": "generation-3bd98c6aca3d/22-part-001.mini",
-      "bytes": 1677306,
-      "positions": 536026,
+      "file": "generation-75ad6cb7424a/22-part-001.mini",
+      "bytes": 1819421,
+      "positions": 584013,
       "rank_min": 0,
       "rank_max": 193462271,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "f2c9dce0787031b093d41056ee36662e08d4054a58eae4178efd13c5f930819b"
+      "sha256": "26d88c24cdab0d32ee980a59d0b413ff90c1212035248f6f1b63bc8c2d58ef90"
     },
     {
       "stone": 21,
-      "file": "generation-3bd98c6aca3d/21-part-001.mini",
-      "bytes": 1660485,
-      "positions": 539487,
+      "file": "generation-75ad6cb7424a/21-part-001.mini",
+      "bytes": 1807163,
+      "positions": 588989,
       "rank_min": 0,
       "rank_max": 128974847,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "b437fd39a570a00ba3cae50155958661e58902287daf210b730f5696b0ba74a9"
+      "sha256": "7d7431fe3aba67785d8f250e693a62e8872a8263857732ec912e5d244b9268b8"
     },
     {
       "stone": 20,
-      "file": "generation-3bd98c6aca3d/20-part-001.mini",
-      "bytes": 1656449,
-      "positions": 543866,
+      "file": "generation-75ad6cb7424a/20-part-001.mini",
+      "bytes": 1801381,
+      "positions": 592710,
       "rank_min": 0,
       "rank_max": 84672511,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "7e354b0efcc95ce925a5fa90a8526a8048232ce8378040faa98a18fead34f1d0"
+      "sha256": "ce5f5e7a3de82cfb56c37119b59cf7e9cc3c25b7b9e0f8314b20eafaff988409"
     },
     {
       "stone": 19,
-      "file": "generation-3bd98c6aca3d/19-part-001.mini",
-      "bytes": 1678523,
-      "positions": 554686,
+      "file": "generation-75ad6cb7424a/19-part-001.mini",
+      "bytes": 1827150,
+      "positions": 604693,
       "rank_min": 0,
       "rank_max": 54591487,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "8fb3913135c01957a81615344fe8a2ddabf257aecd138c65e31b67a620692b02"
+      "sha256": "af54f0e84fa3d8c0456d20a76fe61696b94d1e724bbff63924c89059f866e84b"
     },
     {
       "stone": 18,
-      "file": "generation-3bd98c6aca3d/18-part-001.mini",
-      "bytes": 1730400,
-      "positions": 573579,
+      "file": "generation-75ad6cb7424a/18-part-001.mini",
+      "bytes": 1879371,
+      "positions": 623464,
       "rank_min": 0,
       "rank_max": 34603007,
       "coverage": "saved-games-tiered-neighborhood-plus-endpoint-moves",
-      "sha256": "e77df9400d1c1be5846d3bbf0f5455b71f43ab20fc59cd88b502395b0c9d55e2"
+      "sha256": "1fb4a66e1f7c913f31207b75c0156c9759ea5ef74697b9fd3a974dbaf3f971d2"
     }
   ],
-  "positions": 11534583,
-  "bytes": 55365405,
+  "positions": 12224431,
+  "bytes": 57749270,
   "by_stone": [
     {
       "stone": 43,
-      "positions": 1186,
-      "bytes": 15784
+      "positions": 1202,
+      "bytes": 16096
     },
     {
       "stone": 42,
-      "positions": 10324,
-      "bytes": 125066
+      "positions": 10551,
+      "bytes": 127595
     },
     {
       "stone": 41,
-      "positions": 47982,
-      "bytes": 501225
+      "positions": 49191,
+      "bytes": 511188
     },
     {
       "stone": 40,
-      "positions": 133216,
-      "bytes": 1239523
+      "positions": 137306,
+      "bytes": 1265521
     },
     {
       "stone": 39,
-      "positions": 236593,
-      "bytes": 2055408
+      "positions": 246223,
+      "bytes": 2111298
     },
     {
       "stone": 38,
-      "positions": 321605,
-      "bytes": 2663820
+      "positions": 337764,
+      "bytes": 2752953
     },
     {
       "stone": 37,
-      "positions": 387432,
-      "bytes": 3088124
+      "positions": 407477,
+      "bytes": 3198323
     },
     {
       "stone": 36,
-      "positions": 450304,
-      "bytes": 3412484
+      "positions": 473401,
+      "bytes": 3528983
     },
     {
       "stone": 35,
-      "positions": 498685,
-      "bytes": 3577618
+      "positions": 522151,
+      "bytes": 3686873
     },
     {
       "stone": 34,
-      "positions": 522182,
-      "bytes": 3517358
+      "positions": 545791,
+      "bytes": 3618329
     },
     {
       "stone": 33,
-      "positions": 541245,
-      "bytes": 3380914
+      "positions": 566035,
+      "bytes": 3480700
     },
     {
       "stone": 32,
-      "positions": 568977,
-      "bytes": 3237957
+      "positions": 595175,
+      "bytes": 3335679
     },
     {
       "stone": 31,
-      "positions": 587550,
-      "bytes": 3044388
+      "positions": 614634,
+      "bytes": 3137904
     },
     {
       "stone": 30,
-      "positions": 592630,
-      "bytes": 2811876
+      "positions": 620646,
+      "bytes": 2901228
     },
     {
       "stone": 29,
-      "positions": 588127,
-      "bytes": 2564508
+      "positions": 615023,
+      "bytes": 2647644
     },
     {
       "stone": 28,
-      "positions": 575137,
-      "bytes": 2325230
+      "positions": 601139,
+      "bytes": 2403956
     },
     {
       "stone": 27,
-      "positions": 559343,
-      "bytes": 2115296
+      "positions": 584195,
+      "bytes": 2190116
     },
     {
       "stone": 26,
-      "positions": 552419,
-      "bytes": 1970275
+      "positions": 579026,
+      "bytes": 2050120
     },
     {
       "stone": 25,
-      "positions": 546754,
-      "bytes": 1860784
+      "positions": 577866,
+      "bytes": 1954120
     },
     {
       "stone": 24,
-      "positions": 535511,
-      "bytes": 1759975
+      "positions": 572957,
+      "bytes": 1872313
     },
     {
       "stone": 23,
-      "positions": 529737,
-      "bytes": 1694629
+      "positions": 572809,
+      "bytes": 1823845
     },
     {
       "stone": 22,
-      "positions": 536026,
-      "bytes": 1677306
+      "positions": 584013,
+      "bytes": 1819421
     },
     {
       "stone": 21,
-      "positions": 539487,
-      "bytes": 1660485
+      "positions": 588989,
+      "bytes": 1807163
     },
     {
       "stone": 20,
-      "positions": 543866,
-      "bytes": 1656449
+      "positions": 592710,
+      "bytes": 1801381
     },
     {
       "stone": 19,
-      "positions": 554686,
-      "bytes": 1678523
+      "positions": 604693,
+      "bytes": 1827150
     },
     {
       "stone": 18,
-      "positions": 573579,
-      "bytes": 1730400
+      "positions": 623464,
+      "bytes": 1879371
     }
   ],
   "collection": "saved-game-neighborhoods",
@@ -491,9 +491,9 @@
     "any_depth": 4,
     "stone_loss": 2
   },
-  "distinct_games": 209,
-  "source_records": 209,
-  "seed_positions": 3469,
+  "distinct_games": 239,
+  "source_records": 240,
+  "seed_positions": 3808,
   "additive_collection": true,
   "depth_meaning": "moves played plus all legal move scores at each endpoint"
 }
