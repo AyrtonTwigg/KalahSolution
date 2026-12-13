@@ -70,62 +70,58 @@
   }
   function scoreMeasurement(amount,unit,kind) {
     const measurement=document.createElement('span');measurement.className='score-measurement';
+    if (kind==='distance'&&amount.includes('–')) measurement.classList.add('range');
     const number=document.createElement('strong');number.textContent=amount;
     const suffix=document.createElement('span');suffix.className=`score-unit unit-${kind}`;suffix.textContent=unit;
     measurement.append(number,' ',suffix);
     return measurement;
   }
-  function scoreLabel(value,active,empty) {
+  function scoreLabel(value) {
     const label=document.createElement('div');label.className='score';
-    if (!active||empty||metric==='distance'&&scores?.distance?.hi===0) {label.textContent='—';label.setAttribute('aria-hidden','true');return label;}
-    label.classList.add('playable');
-    const best=value?.best;
-    label.classList.toggle('known',Boolean(value));
     label.classList.toggle('loss',value?.outcome===-1);
     label.classList.toggle('win',value?.outcome===1);
     label.classList.toggle('draw',value?.outcome===0);
-    label.title=value?`${value.title}${best?'; an optimal move':''}`:
+    label.title=value?`${value.title}${value.best?'; an optimal move':''}`:
       loading?'Reading the saved solutions':error?'Solution data could not be read':'No saved result for this move';
-    const display=document.createElement('span');display.className='score-value';
-    if (!value) display.textContent=loading?'…':error?'—':'?';
+    if (!value) label.textContent=loading?'…':error?'—':'?';
     else {
       const result=document.createElement('span');result.className='score-result';result.textContent=value.name;
-      display.append(result);
+      label.append(result);
       if (value.amount!==null) {
-        const separator=document.createElement('span');separator.className='score-separator';separator.textContent=' ·';
-        separator.setAttribute('aria-hidden','true');
-        display.append(separator,' ',scoreMeasurement(value.amount,value.unit,value.kind));
+        label.append(scoreMeasurement(value.amount,value.unit,value.kind));
       }
     }
-    label.append(display);
-    if (best) {const star=document.createElement('span');star.className='score-star';star.textContent='★';label.append(star);}
     return label;
   }
-  function makeStore(element,player,state) {
+  function makeStore(element,player,state,over) {
     element.className=`store store-${element.id==='left-store'?'left':'right'} player-${player+1}`;
     element.replaceChildren();
     const name=document.createElement('span');name.className='store-player';name.dataset.short=`P${player+1}`;name.textContent=`Player ${player+1}`;
-    const subtitle=document.createElement('span');subtitle.className='store-name';subtitle.textContent='STORE';
+    const subtitle=document.createElement('span');subtitle.className='store-name';subtitle.textContent='Store';
     element.dataset.player=player;
     const value=document.createElement('strong');value.textContent=state.stores[player];
-    const unit=document.createElement('span');unit.className='stone-word';unit.textContent='stones';
-    element.append(name,subtitle,value,unit);element.setAttribute('aria-label',`Player ${player+1} store: ${state.stores[player]} stones`);
+    element.append(name,value,subtitle);
+    if (player===state.turn&&!over) {
+      const tag=document.createElement('span');tag.className='active-tag';tag.textContent=animation?'Sowing':'Your move';
+      element.append(tag);
+    }
+    element.setAttribute('aria-label',`Player ${player+1} store: ${state.stores[player]} ${state.stores[player]===1?'stone':'stones'}`);
   }
   function render() {
     const frame=animation?.frame,state=frame?.state??current(),over=!animation&&G.finished(state),bottom=flipped?1:0,top=1-bottom;
     $('remaining-count').textContent=G.total(state.pits)+(frame?.inHand??0);
-    $('turn-heading').replaceChildren(document.createTextNode(over?'Game complete':`Player ${state.turn+1} ${animation?'sowing':'to move'}`));
-    if (!over) {const dot=document.createElement('span');dot.className='turn-dot';$('turn-heading').append(dot);}
-    document.querySelector('.position-heading').classList.toggle('player-2',state.turn===1);
+    $('turn-heading').textContent=over?'Game complete':`Player ${state.turn+1} ${animation?'sowing':'to move'}`;
     const total=scores?.exactTotal??null;
-    let verdict=loading?'Reading solutions…':error?'Scores unavailable':'Exact result not in this collection';
+    let verdict=loading?'Reading solutions…':error?'Scores unavailable':'No exact result saved';
     if (total===null&&!loading&&!error&&Math.max(...state.stores)>=25) verdict=`Player ${state.stores[0]>=25?1:2} has secured a win`;
     const distance=KalahDistance.preferredLabel(scores?.distance,total,metric);
     let measurement=null;
     if (distance) {
-      verdict=`Player ${state.turn+1} · ${distance.name}`;
-      if (distance.amount!==null) {
-        verdict+=' in ';
+      if (distance.amount===null) {
+        verdict=`Player ${state.turn+1} · ${distance.name}`;
+      } else {
+        const result=distance.outcome>0?'wins':distance.outcome<0?'loses':'draws';
+        verdict=`Player ${state.turn+1} ${result} in `;
         measurement=scoreMeasurement(distance.amount,distance.unit,'distance');
       }
     } else if (total!==null) {
@@ -133,30 +129,32 @@
       measurement=scoreMeasurement(`${Math.max(total,48-total)}–${Math.min(total,48-total)}`,'stones','stones');
     }
     if (animation) verdict=frame.kind==='capture'?`Captured ${animation.edge.capture} stones`:frame.kind==='sweep'?'Collecting remaining stones':`${frame.inHand} ${frame.inHand===1?'stone':'stones'} in hand`;
-    document.querySelector('.verdict .eyebrow').textContent=animation?'MOVE IN PROGRESS':'PERFECT PLAY';
+    document.querySelector('.verdict .eyebrow').textContent=animation?'Move in progress':'Perfect play';
     $('position-score').replaceChildren(verdict);
     if (measurement&&!animation) $('position-score').append(measurement);
-    for (const [id,player] of [['top-heading',top],['bottom-heading',bottom]]) {
-      const el=$(id);el.className=`side-heading ${id==='bottom-heading'?'bottom-heading ':''}player-${player+1}`;
-      el.textContent=`PLAYER ${player+1}`;
-      if (player===state.turn&&!over) {const tag=document.createElement('span');tag.className='active-tag';tag.textContent=animation?'SOWING':'YOUR MOVE';el.append(tag);}
-    }
-    makeStore($('left-store'),top,state);makeStore($('right-store'),bottom,state);
+    makeStore($('left-store'),top,state,over);makeStore($('right-store'),bottom,state,over);
     const grid=$('pocket-grid');grid.replaceChildren();
     for (const [player,isTop] of [[top,true],[bottom,false]]) {
-      const pits=G.playerPits(state,player);
+      const pits=G.playerPits(state,player),mover=player===state.turn&&!over;
+      const active=mover&&!animation;
+      const showScores=active&&!(metric==='distance'&&scores?.distance?.hi===0);
       for (let col=0;col<6;col++) {
-        const move=isTop?5-col:col,n=pits[move],active=player===state.turn&&!over&&!animation;
-        const cell=document.createElement('div');cell.className=`pocket player-${player+1}${active&&n?' active':''}${!n?' empty':''}`;
+        const move=isTop?5-col:col,n=pits[move];
+        const cell=document.createElement('div');cell.className=`pocket player-${player+1}${mover?' mover':''}${!n?' empty':''}`;
         const num=document.createElement('span');num.className='pit-number';num.textContent=move+1;num.setAttribute('aria-hidden','true');
         const button=document.createElement('button');button.className='pit';button.textContent=n;button.disabled=!active||!n;
         button.dataset.player=player;button.dataset.pit=move+1;
-        const value=active?moveDisplay(move):null;
-        button.setAttribute('aria-label',`Player ${player+1}, pocket ${move+1}, ${n} stones${value?`, ${value.title}${value.best?', optimal move':''}`:''}`);
+        const value=showScores&&n?moveDisplay(move):null;
+        button.setAttribute('aria-label',`Player ${player+1}, pocket ${move+1}, ${n} ${n===1?'stone':'stones'}${value?`, ${value.title}${value.best?', optimal move':''}`:''}`);
         button.addEventListener('click',()=>play(move));
-        const score=document.createElement('div');score.className='score-slot';
-        score.append(scoreLabel(value,active,!n));
-        cell.append(...(isTop?[score,button,num]:[num,button,score]));grid.append(cell);
+        if (value?.best) button.classList.add('best');
+        cell.append(num,button);
+        if (mover) {
+          const slot=document.createElement('div');slot.className='score-slot';
+          if (showScores&&n) slot.append(scoreLabel(value));
+          cell.append(slot);
+        }
+        grid.append(cell);
       }
     }
     $('board').setAttribute('aria-busy',String(Boolean(animation)));
@@ -234,9 +232,9 @@
     boardArea.dataset.boardPalette=paletteControl.value;
     save();
   };
-  $('evaluation-metric').value=metric;
-  $('evaluation-metric').onchange=()=>{
-    metric=$('evaluation-metric').value;
+  $('evaluation-metric').querySelector(`input[value="${metric}"]`).checked=true;
+  $('evaluation-metric').onchange=event=>{
+    metric=event.target.value;
     save();
     if (!animation) analyze();
   };
@@ -288,6 +286,5 @@
     if(event.key==='ArrowLeft'){event.preventDefault();step(-1);}
     if(event.key==='ArrowRight'){event.preventDefault();step(1);}
   });
-  window.matchMedia('(max-width:900px)').addEventListener('change',render);
   analyze();
 })();
